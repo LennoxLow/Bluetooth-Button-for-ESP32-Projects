@@ -125,7 +125,7 @@ Prefer doing it by hand? Send `AT+NAME=LLSEND-01`, `AT+IPR=9600`, `AT+RESET` at 
 
 ### 4. Build the fob
 
-![Fob wiring diagram](fob/wiring.svg)
+![Fob wiring diagram](wiring.png)
 
 Each wire colour is one connection. Tick them off as you solder.
 
