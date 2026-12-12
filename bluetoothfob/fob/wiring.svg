@@ -1,0 +1,246 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 980" width="1100" height="980" font-family="Helvetica, Arial, sans-serif">
+  <title>LLSEND fob wiring (ATtiny85 + Reyax RYB2340_Lite + CR2032)</title>
+  <defs>
+    <style>
+      .w   { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .vcc { stroke: #d32f2f; }
+      .gnd { stroke: #222; }
+      .sw  { stroke: #ef6c00; }
+      .base{ stroke: #757575; }
+      .ser { stroke: #1565c0; }
+      .sta { stroke: #2e7d32; }
+      .btn { stroke: #b8860b; }
+      .led { stroke: #7b1fa2; }
+      .part{ fill: #fff; stroke: #222; stroke-width: 2; }
+      .lbl { font-size: 15px; fill: #222; }
+      .val { font-size: 13px; fill: #555; }
+      .pin { font-size: 13px; fill: #222; }
+      .pinn{ font-size: 12px; fill: #777; }
+      .h   { font-size: 22px; font-weight: bold; fill: #222; }
+      .note{ font-size: 13px; fill: #b71c1c; }
+    </style>
+  </defs>
+  <rect width="1100" height="980" fill="#fff"/>
+
+  <text x="30" y="38" class="h">LLSEND fob: wiring</text>
+  <text x="30" y="60" class="val">ATtiny85 + Reyax RYB2340_Lite + CR2032. Each wire colour is one connection group (see README.md).</text>
+
+  <!-- ================= RAILS ================= -->
+  <path class="w vcc" d="M70 110 H822"/>
+  <text x="90" y="100" class="lbl" style="fill:#d32f2f;font-weight:bold">BATTERY +</text>
+  <path class="w gnd" d="M70 640 H840"/>
+  <text x="90" y="662" class="lbl" style="font-weight:bold">GND (battery −)</text>
+
+  <!-- ================= BT1 ================= -->
+  <path class="w vcc" d="M70 110 V345"/>
+  <line x1="45" y1="345" x2="95" y2="345" stroke="#222" stroke-width="4"/>
+  <line x1="58" y1="360" x2="82" y2="360" stroke="#222" stroke-width="7"/>
+  <path class="w gnd" d="M70 360 V640"/>
+  <text x="100" y="342" class="lbl">+</text>
+  <text x="100" y="374" class="lbl">−</text>
+  <text x="18" y="420" class="lbl">BT1</text>
+  <text x="18" y="437" class="val">CR2032</text>
+
+  <!-- ================= C1 47 µF across the battery ================= -->
+  <path class="w vcc" d="M160 110 V352"/>
+  <line x1="138" y1="352" x2="182" y2="352" stroke="#222" stroke-width="4"/>
+  <path d="M138 368 Q160 360 182 368" fill="none" stroke="#222" stroke-width="4"/>
+  <path class="w gnd" d="M160 364 V640"/>
+  <text x="140" y="345" class="lbl">+</text>
+  <text x="190" y="334" class="lbl">C1 (optional)</text>
+  <text x="190" y="366" class="val">47 µF</text>
+  <text x="190" y="381" class="val">electrolytic</text>
+  <text x="190" y="396" class="val">stripe = −</text>
+  <circle cx="160" cy="110" r="5" fill="#d32f2f"/>
+  <circle cx="160" cy="640" r="5" fill="#222"/>
+
+  <!-- ================= C2 ceramic ================= -->
+  <path class="w vcc" d="M300 110 V356"/>
+  <line x1="282" y1="356" x2="318" y2="356" stroke="#222" stroke-width="4"/>
+  <line x1="282" y1="366" x2="318" y2="366" stroke="#222" stroke-width="4"/>
+  <path class="w gnd" d="M300 366 V640"/>
+  <text x="290" y="430" class="lbl" text-anchor="end">C2</text>
+  <text x="290" y="446" class="val" text-anchor="end">100 nF (104)</text>
+  <text x="290" y="461" class="val" text-anchor="end">right at</text>
+  <text x="290" y="476" class="val" text-anchor="end">pins 8 and 4</text>
+  <circle cx="300" cy="110" r="5" fill="#d32f2f"/>
+  <circle cx="300" cy="640" r="5" fill="#222"/>
+
+  <!-- ================= U1 ATtiny85 ================= -->
+  <rect x="480" y="250" width="140" height="240" rx="6" class="part"/>
+  <path d="M535 250 A15 15 0 0 0 565 250" fill="#fff" stroke="#222" stroke-width="2"/>
+  <circle cx="495" cy="265" r="4" fill="#222"/>
+  <text x="550" y="378" class="lbl" text-anchor="middle">U1</text>
+  <text x="550" y="396" class="lbl" text-anchor="middle">ATtiny85</text>
+  <text x="486" y="294" class="pin">1 RESET</text>
+  <text x="486" y="354" class="pin">2 PB3</text>
+  <text x="486" y="414" class="pin">3 PB4</text>
+  <text x="486" y="474" class="pin">4 GND</text>
+  <text x="614" y="294" class="pin" text-anchor="end">VCC 8</text>
+  <text x="614" y="354" class="pin" text-anchor="end">PB2 7</text>
+  <text x="614" y="414" class="pin" text-anchor="end">PB1 6</text>
+  <text x="614" y="474" class="pin" text-anchor="end">PB0 5</text>
+  <text x="550" y="512" class="val" text-anchor="middle">fuses E2 / DF / FF</text>
+
+  <!-- pin 1 RESET -> R4 10k -> + -->
+  <path class="w vcc" d="M480 290 H370 V250"/>
+  <rect x="361" y="170" width="18" height="80" class="part"/>
+  <path class="w vcc" d="M370 170 V110"/>
+  <circle cx="370" cy="110" r="5" fill="#d32f2f"/>
+  <text x="388" y="205" class="lbl">R4</text>
+  <text x="388" y="221" class="val">10 kΩ</text>
+
+  <!-- pin 2 PB3 -> S1 -> GND -->
+  <path class="w btn" d="M480 350 H340 V500"/>
+  <circle cx="340" cy="500" r="4" fill="#fff" stroke="#222" stroke-width="2"/>
+  <circle cx="340" cy="540" r="4" fill="#fff" stroke="#222" stroke-width="2"/>
+  <line x1="330" y1="504" x2="320" y2="540" stroke="#222" stroke-width="3"/>
+  <line x1="312" y1="520" x2="326" y2="520" stroke="#222" stroke-width="3"/>
+  <path class="w gnd" d="M340 544 V640"/>
+  <circle cx="340" cy="640" r="5" fill="#222"/>
+  <text x="350" y="520" class="lbl">S1</text>
+  <text x="350" y="536" class="val">button</text>
+
+  <!-- pin 3 PB4 -> R3 1k -> LED -> GND -->
+  <path class="w led" d="M480 410 H425 V430"/>
+  <rect x="416" y="430" width="18" height="60" class="part"/>
+  <path class="w led" d="M425 490 V540"/>
+  <polygon points="412,540 438,540 425,562" fill="#fff" stroke="#222" stroke-width="2"/>
+  <line x1="412" y1="562" x2="438" y2="562" stroke="#222" stroke-width="3"/>
+  <path d="M442 545 l10 -6 M442 555 l10 -6" stroke="#7b1fa2" stroke-width="2"/>
+  <path class="w gnd" d="M425 562 V640"/>
+  <circle cx="425" cy="640" r="5" fill="#222"/>
+  <text x="408" y="456" class="lbl" text-anchor="end">R3</text>
+  <text x="408" y="472" class="val" text-anchor="end">1 kΩ</text>
+  <text x="408" y="585" class="lbl" text-anchor="end">D1 LED</text>
+  <text x="408" y="601" class="val" text-anchor="end">long leg ↑</text>
+
+  <!-- pin 4 GND -->
+  <path class="w gnd" d="M480 470 H460 V640"/>
+  <circle cx="460" cy="640" r="5" fill="#222"/>
+
+  <!-- pin 8 VCC -->
+  <path class="w vcc" d="M620 290 H650 V110"/>
+  <circle cx="650" cy="110" r="5" fill="#d32f2f"/>
+
+  <!-- pin 7 PB2 -> R2 4.7k -> base; R1 100k base -> + -->
+  <path class="w base" d="M620 350 H680 V210 H695"/>
+  <rect x="695" y="201" width="50" height="18" class="part"/>
+  <path class="w base" d="M745 210 H795"/>
+  <text x="700" y="243" class="lbl">R2</text>
+  <text x="700" y="259" class="val">4.7 kΩ</text>
+  <path class="w base" d="M760 210 V195"/>
+  <rect x="751" y="125" width="18" height="70" class="part"/>
+  <path class="w vcc" d="M760 125 V110"/>
+  <circle cx="760" cy="210" r="5" fill="#757575"/>
+  <circle cx="760" cy="110" r="5" fill="#d32f2f"/>
+  <text x="742" y="155" class="lbl" text-anchor="end">R1</text>
+  <text x="742" y="171" class="val" text-anchor="end">100 kΩ</text>
+
+  <!-- ================= Q1 BC327 PNP ================= -->
+  <circle cx="815" cy="210" r="32" class="part"/>
+  <line x1="800" y1="188" x2="800" y2="232" stroke="#222" stroke-width="4"/>
+  <path class="w base" d="M795 210 H800"/>
+  <line x1="800" y1="198" x2="822" y2="182" stroke="#222" stroke-width="3"/>
+  <polygon points="804,195 814,186 815,196" fill="#222"/>
+  <path class="w vcc" d="M822 182 V110"/>
+  <circle cx="822" cy="110" r="5" fill="#d32f2f"/>
+  <line x1="800" y1="222" x2="822" y2="238" stroke="#222" stroke-width="3"/>
+  <path class="w sw" d="M822 238 V300 H880"/>
+  <text x="856" y="200" class="lbl">Q1 BC327</text>
+  <text x="856" y="216" class="val">PNP</text>
+  <text x="830" y="150" class="pinn">E = right leg</text>
+  <text x="830" y="270" class="pinn">C = left leg</text>
+  <text x="788" y="236" class="pinn" text-anchor="end">B</text>
+
+  <!-- ================= U2 Reyax RYB2340_Lite ================= -->
+  <rect x="900" y="270" width="160" height="320" rx="6" class="part"/>
+  <text x="980" y="614" class="lbl" text-anchor="middle">U2 Reyax RYB2340_Lite</text>
+  <text x="980" y="580" class="val" text-anchor="middle">antenna end: keep clear</text>
+  <path d="M880 300 H900 M880 350 H900 M880 400 H900 M890 450 H900 M880 500 H900 M880 550 H900" stroke="#222" stroke-width="2"/>
+  <text x="906" y="305" class="pin">1 VDD</text>
+  <text x="906" y="355" class="pin">2 RESET_N</text>
+  <text x="906" y="405" class="pin">3 RXD</text>
+  <text x="906" y="455" class="pin">4 TXD (unused)</text>
+  <text x="906" y="505" class="pin">5 STATUS</text>
+  <text x="906" y="555" class="pin">6 GND</text>
+
+  <!-- VDD and RESET_N together -->
+  <path class="w sw" d="M865 300 V350 H880"/>
+  <circle cx="865" cy="300" r="5" fill="#ef6c00"/>
+
+  <!-- TXD not connected -->
+  <path d="M886 446 l10 10 M886 456 l10 -10" stroke="#b71c1c" stroke-width="2"/>
+  
+  <!-- pin 6 PB1 -> RXD -->
+  <path class="w ser" d="M620 410 H700 V400 H880"/>
+  <text x="730" y="392" class="val">serial, 9600 baud</text>
+
+  <!-- pin 5 PB0 <- STATUS, R5 100k to GND -->
+  <path class="w sta" d="M620 470 H800 V500 H880"/>
+  <circle cx="700" cy="470" r="5" fill="#2e7d32"/>
+  <path class="w sta" d="M700 470 V520"/>
+  <rect x="691" y="520" width="18" height="70" class="part"/>
+  <path class="w gnd" d="M700 590 V640"/>
+  <circle cx="700" cy="640" r="5" fill="#222"/>
+  <text x="718" y="550" class="lbl">R5</text>
+  <text x="718" y="566" class="val">100 kΩ</text>
+  <text x="718" y="581" class="val">pull-down</text>
+  <text x="710" y="462" class="val">STATUS (HIGH = connected)</text>
+  
+  <!-- module GND -->
+  <path class="w gnd" d="M880 550 H840 V640"/>
+
+  <!-- ================= NOTES ================= -->
+  <text x="30" y="700" class="note">• C1 is optional (the prototype has none), but recommended against resets on quick repeated presses. If fitted: across the BATTERY, never at the module.</text>
+  <text x="30" y="720" class="note">• STATUS is module pin 5. Pin 4 (TXD) is the module's serial output; on ATtiny pin 5 by mistake, the fob never sends.</text>
+  <text x="30" y="740" class="note">• Set the fuses and program the ATtiny before it goes in its socket: pins 5, 6 and 7 are shared with the programmer.</text>
+
+  <!-- ================= INSETS ================= -->
+  <g transform="translate(30,780)">
+    <text x="0" y="0" class="lbl" style="font-weight:bold">BC327 (flat face toward you,</text>
+    <text x="0" y="18" class="lbl" style="font-weight:bold">legs down)</text>
+    <path d="M20 28 H200 V78 H20 Z" fill="#eee" stroke="#222" stroke-width="2"/>
+    <text x="110" y="53" class="val" text-anchor="middle">BC327 (flat face)</text>
+    <path class="w sw" d="M50 78 V135"/>
+    <path class="w base" d="M110 78 V135"/>
+    <path class="w vcc" d="M170 78 V135"/>
+    <text x="50" y="155" class="lbl" text-anchor="middle">C</text>
+    <text x="110" y="155" class="lbl" text-anchor="middle">B</text>
+    <text x="170" y="155" class="lbl" text-anchor="middle">E</text>
+    <text x="50" y="172" class="val" text-anchor="middle">module</text>
+    <text x="110" y="172" class="val" text-anchor="middle">R1 + R2</text>
+    <text x="170" y="172" class="val" text-anchor="middle">battery +</text>
+  </g>
+
+  <g transform="translate(330,780)">
+    <text x="0" y="0" class="lbl" style="font-weight:bold">ATtiny85 from above (dot = pin 1)</text>
+    <rect x="150" y="18" width="80" height="160" rx="4" fill="#eee" stroke="#222" stroke-width="2"/>
+    <path d="M175 18 A15 15 0 0 0 205 18" fill="#fff" stroke="#222" stroke-width="2"/>
+    <circle cx="162" cy="34" r="4" fill="#222"/>
+    <g class="pin">
+      <text x="144" y="45"  text-anchor="end">R4 10k to +   1</text>
+      <text x="144" y="85"  text-anchor="end">button   2</text>
+      <text x="144" y="125" text-anchor="end">R3 → LED   3</text>
+      <text x="144" y="165" text-anchor="end">GND   4</text>
+      <text x="236" y="45" >8   battery +</text>
+      <text x="236" y="85" >7   R2 → Q1 base</text>
+      <text x="236" y="125">6   module pin 3 (RXD)</text>
+      <text x="236" y="165">5   module pin 5 (STATUS), R5</text>
+    </g>
+  </g>
+
+  <g transform="translate(860,780)">
+    <text x="0" y="0" class="lbl" style="font-weight:bold">Wire colours</text>
+    <g class="val">
+      <line x1="0" y1="20" x2="30" y2="20" class="w vcc"/><text x="38" y="25">battery +</text>
+      <line x1="0" y1="42" x2="30" y2="42" class="w gnd"/><text x="38" y="47">ground</text>
+      <line x1="0" y1="64" x2="30" y2="64" class="w sw"/><text x="38" y="69">module power</text>
+      <line x1="0" y1="86" x2="30" y2="86" class="w base"/><text x="38" y="91">transistor control</text>
+      <line x1="0" y1="108" x2="30" y2="108" class="w ser"/><text x="38" y="113">serial to module</text>
+      <line x1="0" y1="130" x2="30" y2="130" class="w sta"/><text x="38" y="135">STATUS</text>
+      <line x1="0" y1="152" x2="30" y2="152" class="w btn"/><text x="38" y="157">button</text>
+      <line x1="0" y1="174" x2="30" y2="174" class="w led"/><text x="38" y="179">LED</text>
+    </g>
+  </g>
+</svg>
